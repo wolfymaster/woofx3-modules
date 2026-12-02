@@ -2,7 +2,7 @@
   "id": "woofx3_stream_credits",
   "name": "Stream Credits",
   "author": "WolfyMaster LLC",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "category": "overlay",
   "description": "End-of-stream credits thanking everyone who cheered, gifted subs, raided or chatted.",
   "taxonomy": [
@@ -77,10 +77,10 @@
     }
   ],
   "workflows": [
-    { "id": "credit-cheers", "name": "Stream Credits: cheers", "trigger": "channel.cheer", "steps": [ { "id": "credit", "action": "record_cheer" } ] },
-    { "id": "credit-gifts", "name": "Stream Credits: gift subs", "trigger": "channel.subscriptionGift", "steps": [ { "id": "credit", "action": "record_gift" } ] },
-    { "id": "credit-raids", "name": "Stream Credits: raids", "trigger": "channel.raid", "steps": [ { "id": "credit", "action": "record_raid" } ] },
-    { "id": "credit-chatters", "name": "Stream Credits: chatters", "trigger": "user.message", "steps": [ { "id": "chat", "action": "handle_chat" } ] }
+    { "id": "credit-cheers", "name": "Stream Credits: cheers", "trigger": "bits.cheered", "steps": [ { "id": "credit", "action": "record_cheer" } ] },
+    { "id": "credit-gifts", "name": "Stream Credits: gift subs", "trigger": "subscription.gifted", "steps": [ { "id": "credit", "action": "record_gift" } ] },
+    { "id": "credit-raids", "name": "Stream Credits: raids", "trigger": "raid.received", "steps": [ { "id": "credit", "action": "record_raid" } ] },
+    { "id": "credit-chatters", "name": "Stream Credits: chatters", "trigger": "chat.message.posted", "steps": [ { "id": "chat", "action": "handle_chat" } ] }
   ],
   "widgets": [
     {

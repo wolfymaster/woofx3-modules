@@ -2,7 +2,7 @@
   "id": "woofx3_points",
   "name": "Loyalty Points",
   "author": "WolfyMaster LLC",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "category": "chat",
   "taxonomy": [
     "chat.loyalty"
@@ -186,7 +186,7 @@
     {
       "id": "points-from-chat",
       "name": "Points from chat",
-      "trigger": "user.message",
+      "trigger": "chat.message.posted",
       "steps": [
         {
           "id": "points",

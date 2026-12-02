@@ -2,7 +2,7 @@
   "id": "woofx3_buymeacoffee",
   "name": "Buy Me a Coffee",
   "author": "WolfyMaster LLC",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "category": "platform",
   "description": "Know when someone buys you a coffee, joins your membership, or cancels it, and react on stream.",
   "taxonomy": [
@@ -39,7 +39,7 @@
       "name": "Someone buys you a coffee",
       "description": "When someone buys you a coffee.",
       "type": "eventbus",
-      "event": "buymeacoffee.donation",
+      "event": "buymeacoffee.donation.received",
       "sentence": "Someone buys you a coffee",
       "taxonomy": [
         "platform.buymeacoffee",

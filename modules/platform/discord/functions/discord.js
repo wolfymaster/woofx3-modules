@@ -141,7 +141,7 @@ function cleanEmbed(embed) {
   return out;
 }
 
-// stream.online and stream.offline carry the broadcaster's display name.
+// stream.started and stream.ended carry the broadcaster's display name.
 // Twitch channel URLs are case-insensitive, but a display name in a
 // non-Latin script differs from the login, so channelUrl can override.
 function streamVars(ctx, settings) {

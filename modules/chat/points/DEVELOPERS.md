@@ -1,6 +1,6 @@
 # Loyalty Points: developer notes
 
-Commands are read from `user.message` events by the module's own workflow instead of being registered as commands, because only a chat message says whether the sender is a moderator.
+Commands are read from `chat.message.posted` events by the module's own workflow instead of being registered as commands, because only a chat message says whether the sender is a moderator.
 
 ## Events
 

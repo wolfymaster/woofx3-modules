@@ -2,7 +2,7 @@
   "id": "woofx3_giveaways",
   "name": "Giveaways",
   "author": "WolfyMaster LLC",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "category": "chat",
   "description": "Run giveaways in chat: viewers type a word to enter and you or your mods draw a winner.",
   "taxonomy": [
@@ -238,7 +238,7 @@
       "name": "Giveaway winner drawn",
       "description": "A winner is drawn.",
       "type": "eventbus",
-      "event": "giveaways.winner",
+      "event": "giveaways.winner.drawn",
       "sentence": "A giveaway winner is drawn",
       "taxonomy": [
         "chat.giveaways"
@@ -270,7 +270,7 @@
     {
       "id": "giveaway-chat",
       "name": "Giveaways: check chat",
-      "trigger": "user.message",
+      "trigger": "chat.message.posted",
       "steps": [
         {
           "id": "giveaway",

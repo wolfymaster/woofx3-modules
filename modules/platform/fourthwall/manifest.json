@@ -2,7 +2,7 @@
   "id": "woofx3_fourthwall",
   "name": "Fourthwall",
   "author": "WolfyMaster LLC",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "category": "platform",
   "description": "Know when someone donates, orders merch, buys gifts for your community, or joins your membership.",
   "taxonomy": [
@@ -39,7 +39,7 @@
       "name": "Someone donates on Fourthwall",
       "description": "When someone donates through your Fourthwall shop.",
       "type": "eventbus",
-      "event": "fourthwall.donation",
+      "event": "fourthwall.donation.received",
       "sentence": "Someone donates on Fourthwall",
       "taxonomy": [
         "platform.fourthwall",

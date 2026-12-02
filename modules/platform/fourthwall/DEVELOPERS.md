@@ -6,7 +6,7 @@ The `fourthwall_webhook` trigger receives Fourthwall's HTTP deliveries; every re
 
 | Event | Extra fields |
 |---|---|
-| `fourthwall.donation` | none |
+| `fourthwall.donation.received` | none |
 | `fourthwall.order.placed` | `itemCount`, `itemNames` (comma separated) |
 | `fourthwall.gift.purchased` | `quantity`, `itemName` |
 | `fourthwall.subscription.purchased` | `username` (nickname), `interval` (`MONTHLY` or `ANNUAL`); no `message` |

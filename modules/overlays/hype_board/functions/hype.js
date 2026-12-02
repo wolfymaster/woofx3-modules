@@ -46,7 +46,7 @@ var DEFAULT_SECONDS_PER_TIP = 12;
 // Event entry points (run by the module's own workflows)
 // ---------------------------------------------------------------------------
 
-/** channel.cheer: { userName, isAnonymous, amount } */
+/** bits.cheered: { userName, isAnonymous, amount } */
 function record_cheer(ctx) {
     var data = eventData(ctx);
     var bits = wholeNumber(data.amount);
@@ -60,8 +60,8 @@ function record_cheer(ctx) {
 }
 
 /**
- * channel.subscribe and channel.resub. A gifted sub arrives here once per
- * recipient *and* on channel.subscriptionGift for the whole bundle, so gifted
+ * subscription.started and subscription.renewed. A gifted sub arrives here once per
+ * recipient *and* on subscription.gifted for the whole bundle, so gifted
  * subs are skipped here and counted for the gifter by record_gift.
  */
 function record_sub(ctx) {
@@ -74,7 +74,7 @@ function record_sub(ctx) {
     return { subs: board.subs };
 }
 
-/** channel.subscriptionGift: { gifterName, isAnonymous, amount, tier } */
+/** subscription.gifted: { gifterName, isAnonymous, amount, tier } */
 function record_gift(ctx) {
     var data = eventData(ctx);
     var count = wholeNumber(data.amount);
@@ -109,7 +109,7 @@ function record_tip(ctx) {
 }
 
 
-/** stream.online / stream.offline, with parameters.live. */
+/** stream.started / stream.ended, with parameters.live. */
 function set_live(ctx) {
     var params = eventParams(ctx);
     var live = params.live === true || params.live === "true";

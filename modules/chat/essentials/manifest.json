@@ -2,7 +2,7 @@
   "id": "woofx3_chat_essentials",
   "name": "Chat Essentials",
   "author": "WolfyMaster LLC",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "category": "chat",
   "description": "Everyday chat commands: uptime, lurk, 8-ball, dice, coin flip and saved quotes.",
   "taxonomy": [
@@ -543,7 +543,7 @@
     {
       "id": "track-stream-start",
       "name": "Remember when you go live",
-      "trigger": "stream.online",
+      "trigger": "stream.started",
       "steps": [
         {
           "id": "record",
@@ -554,7 +554,7 @@
     {
       "id": "track-stream-end",
       "name": "Forget the start time when the stream ends",
-      "trigger": "stream.offline",
+      "trigger": "stream.ended",
       "steps": [
         {
           "id": "clear",
