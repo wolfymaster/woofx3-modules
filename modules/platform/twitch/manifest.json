@@ -2,7 +2,7 @@
   "id": "woofx3_twitch",
   "name": "Twitch Platform",
   "author": "WolfyMaster LLC",
-  "version": "0.16.1",
+  "version": "0.16.2",
   "category": "platform",
   "description": "React to follows, subs, cheers, raids and more on Twitch, and run Twitch jobs like clips and shoutouts.",
   "permissions": [
@@ -25,7 +25,7 @@
       "name": "Someone follows",
       "description": "Someone follows your channel.",
       "type": "eventbus",
-      "event": "channel.follow",
+      "event": "follow.received",
       "sentence": "Someone follows",
       "taxonomy": [
         "platform.twitch",
@@ -54,7 +54,7 @@
       "name": "Someone sends a chat message",
       "description": "Someone sends a message in your chat.",
       "type": "eventbus",
-      "event": "user.message",
+      "event": "chat.message.posted",
       "sentence": "Someone posts a chat message containing {message}",
       "taxonomy": [
         "platform.twitch",
@@ -156,7 +156,7 @@
       "name": "Someone subscribes",
       "description": "Someone subscribes to your channel.",
       "type": "eventbus",
-      "event": "channel.subscribe",
+      "event": "subscription.started",
       "sentence": "Someone subscribes at {tier}",
       "taxonomy": [
         "platform.twitch",
@@ -266,7 +266,7 @@
       "name": "Someone subscribes in Shared Chat",
       "description": "Someone subscribes in another channel while you share chat.",
       "type": "eventbus",
-      "event": "channel.sharedSubscribe",
+      "event": "shared.subscription.started",
       "sentence": "Someone subscribes at {tier} in another channel's shared chat",
       "taxonomy": [
         "platform.twitch",
@@ -401,7 +401,7 @@
       "name": "Someone gifts subs",
       "description": "Someone gifts subs to your community.",
       "type": "eventbus",
-      "event": "channel.subscriptionGift",
+      "event": "subscription.gifted",
       "sentence": "Someone gifts {minQuantity} at {tier}",
       "taxonomy": [
         "platform.twitch",
@@ -491,7 +491,7 @@
       "name": "Someone gifts subs in Shared Chat",
       "description": "Someone gifts subs in another channel while you share chat.",
       "type": "eventbus",
-      "event": "channel.sharedSubscriptionGift",
+      "event": "shared.subscription.gifted",
       "sentence": "Someone gifts {minQuantity} at {tier} in another channel's shared chat",
       "taxonomy": [
         "platform.twitch",
@@ -626,7 +626,7 @@
       "name": "Someone cheers bits",
       "description": "Someone cheers Bits in your chat.",
       "type": "eventbus",
-      "event": "channel.cheer",
+      "event": "bits.cheered",
       "sentence": "Someone cheers {amount}",
       "taxonomy": [
         "platform.twitch",
@@ -699,7 +699,7 @@
       "name": "A Hype Train starts",
       "description": "A Hype Train starts on your channel.",
       "type": "eventbus",
-      "event": "channel.hypetrain",
+      "event": "hype_train.started",
       "sentence": "A Hype Train starts",
       "taxonomy": [
         "platform.twitch",
@@ -711,7 +711,7 @@
       "name": "You go live",
       "description": "Your stream goes live.",
       "type": "eventbus",
-      "event": "stream.online",
+      "event": "stream.started",
       "sentence": "The stream goes live",
       "taxonomy": [
         "platform.twitch",
@@ -742,7 +742,7 @@
       "name": "Someone redeems a channel point reward",
       "description": "Someone redeems a channel point reward.",
       "type": "eventbus",
-      "event": "channelpoints.redeem",
+      "event": "reward.redeemed",
       "sentence": "{rewardId} is redeemed",
       "taxonomy": [
         "platform.twitch",
@@ -797,8 +797,9 @@
           "source": {
             "kind": "internal",
             "request": {
-              "event": "twitchapi",
+              "event": "platform.gateway.api.execute",
               "payload": {
+                "platform": "twitch",
                 "command": "listChannelPointRewards",
                 "args": {}
               }
@@ -819,7 +820,7 @@
       "name": "You go offline",
       "description": "Your stream ends.",
       "type": "eventbus",
-      "event": "stream.offline",
+      "event": "stream.ended",
       "sentence": "The stream ends",
       "taxonomy": [
         "platform.twitch",
@@ -845,7 +846,7 @@
       "name": "Someone raids you",
       "description": "Another channel raids yours.",
       "type": "eventbus",
-      "event": "channel.raid",
+      "event": "raid.received",
       "sentence": "Someone raids with {minViewers}",
       "taxonomy": [
         "platform.twitch",
@@ -903,7 +904,7 @@
       "name": "Someone raids in Shared Chat",
       "description": "A raid happens in another channel while you share chat.",
       "type": "eventbus",
-      "event": "channel.sharedRaid",
+      "event": "shared.raid.received",
       "sentence": "Someone raids with {minViewers} in another channel's shared chat",
       "taxonomy": [
         "platform.twitch",
@@ -1005,7 +1006,7 @@
       "name": "Someone resubscribes",
       "description": "Someone renews their subscription.",
       "type": "eventbus",
-      "event": "channel.resub",
+      "event": "subscription.renewed",
       "sentence": "Someone resubscribes at {tier} for {months}",
       "taxonomy": [
         "platform.twitch",
@@ -1179,7 +1180,7 @@
       "name": "Someone resubscribes in Shared Chat",
       "description": "Someone renews in another channel while you share chat.",
       "type": "eventbus",
-      "event": "channel.sharedResub",
+      "event": "shared.subscription.renewed",
       "sentence": "Someone resubscribes at {tier} for {months} in another channel's shared chat",
       "taxonomy": [
         "platform.twitch",
@@ -1362,7 +1363,7 @@
       "name": "Someone upgrades a gifted sub",
       "description": "Someone upgrades a gifted sub to a paid one.",
       "type": "eventbus",
-      "event": "channel.giftPaidUpgrade",
+      "event": "subscription.gift_upgraded",
       "sentence": "Someone keeps the sub they were gifted",
       "taxonomy": [
         "platform.twitch",
@@ -1433,7 +1434,7 @@
       "name": "Someone upgrades a gifted sub in Shared Chat",
       "description": "Someone upgrades a gifted sub in another channel while you share chat.",
       "type": "eventbus",
-      "event": "channel.sharedGiftPaidUpgrade",
+      "event": "shared.subscription.gift_upgraded",
       "sentence": "Someone keeps the sub they were gifted in another channel's shared chat",
       "taxonomy": [
         "platform.twitch",
@@ -1513,7 +1514,7 @@
       "name": "Someone upgrades a Prime sub",
       "description": "Someone upgrades a Prime sub to a paid one.",
       "type": "eventbus",
-      "event": "channel.primePaidUpgrade",
+      "event": "subscription.prime_upgraded",
       "sentence": "Someone turns a Prime sub into {tier}",
       "taxonomy": [
         "platform.twitch",
@@ -1598,7 +1599,7 @@
       "name": "Someone upgrades a Prime sub in Shared Chat",
       "description": "Someone upgrades a Prime sub in another channel while you share chat.",
       "type": "eventbus",
-      "event": "channel.sharedPrimePaidUpgrade",
+      "event": "shared.subscription.prime_upgraded",
       "sentence": "Someone turns a Prime sub into {tier} in another channel's shared chat",
       "taxonomy": [
         "platform.twitch",
@@ -1693,7 +1694,7 @@
       "name": "You cancel a raid",
       "description": "You cancel a raid you started.",
       "type": "eventbus",
-      "event": "channel.unraid",
+      "event": "raid.cancelled",
       "sentence": "A raid is called off",
       "taxonomy": [
         "platform.twitch",
@@ -1744,7 +1745,7 @@
       "name": "Someone pays a gifted sub forward",
       "description": "Someone who got a gifted sub gifts one to someone else.",
       "type": "eventbus",
-      "event": "channel.payItForward",
+      "event": "subscription.gift_forwarded",
       "sentence": "Someone passes a gifted sub on",
       "taxonomy": [
         "platform.twitch",
@@ -1815,7 +1816,7 @@
       "name": "Someone pays a gifted sub forward in Shared Chat",
       "description": "A gifted sub is paid forward in another channel while you share chat.",
       "type": "eventbus",
-      "event": "channel.sharedPayItForward",
+      "event": "shared.subscription.gift_forwarded",
       "sentence": "Someone passes a gifted sub on in another channel's shared chat",
       "taxonomy": [
         "platform.twitch",
@@ -1895,7 +1896,7 @@
       "name": "A chat announcement is posted",
       "description": "An announcement is posted in your chat.",
       "type": "eventbus",
-      "event": "channel.announcement",
+      "event": "chat.announcement.posted",
       "sentence": "An announcement goes out in {color}",
       "taxonomy": [
         "platform.twitch",
@@ -1988,7 +1989,7 @@
       "name": "A chat announcement is posted in Shared Chat",
       "description": "An announcement is posted in another channel while you share chat.",
       "type": "eventbus",
-      "event": "channel.sharedAnnouncement",
+      "event": "shared.chat.announcement.posted",
       "sentence": "An announcement goes out in {color} in another channel's shared chat",
       "taxonomy": [
         "platform.twitch",
@@ -2090,7 +2091,7 @@
       "name": "Someone donates to your charity drive",
       "description": "Someone donates to your charity campaign.",
       "type": "eventbus",
-      "event": "channel.charityDonation",
+      "event": "charity.donation.received",
       "sentence": "Someone donates {minAmount} to charity",
       "taxonomy": [
         "platform.twitch",
@@ -2184,7 +2185,7 @@
       "name": "Someone reaches a new Bits badge",
       "description": "Someone earns a new Bits badge.",
       "type": "eventbus",
-      "event": "channel.bitsBadgeTier",
+      "event": "bits.badge_tier.reached",
       "sentence": "Someone earns the bits badge for {minTier}",
       "taxonomy": [
         "platform.twitch",
@@ -2271,7 +2272,7 @@
       "name": "A viewer hits a watch streak",
       "description": "A viewer shares a watch streak.",
       "type": "eventbus",
-      "event": "channel.watchStreak",
+      "event": "watch_streak.shared",
       "sentence": "Someone reaches a watch streak of {minStreakCount}",
       "taxonomy": [
         "platform.twitch",
@@ -2362,7 +2363,7 @@
       "name": "An ad break is coming up",
       "description": "An ad break is coming up soon.",
       "type": "eventbus",
-      "event": "channel.ad_break.upcoming",
+      "event": "ad_break.scheduled",
       "sentence": "An ad break is about to start",
       "taxonomy": [
         "platform.twitch",
@@ -2396,7 +2397,7 @@
       "name": "An ad break starts",
       "description": "An ad break starts.",
       "type": "eventbus",
-      "event": "channel.ad_break.begin",
+      "event": "ad_break.started",
       "sentence": "An ad break starts",
       "taxonomy": [
         "platform.twitch",
@@ -2434,7 +2435,7 @@
       "name": "An ad break ends",
       "description": "An ad break ends.",
       "type": "eventbus",
-      "event": "channel.ad_break.end",
+      "event": "ad_break.ended",
       "sentence": "An ad break ends",
       "taxonomy": [
         "platform.twitch",
