@@ -2,7 +2,7 @@
   "id": "woofx3_discord",
   "name": "Discord",
   "author": "WolfyMaster LLC",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "category": "platform",
   "description": "Tell your Discord when you go live or finish streaming, and post any message you like.",
   "taxonomy": [
@@ -198,7 +198,7 @@
     {
       "id": "go-live-announcement",
       "name": "Announce going live on Discord",
-      "trigger": "stream.online",
+      "trigger": "stream.started",
       "steps": [
         {
           "id": "announce",
@@ -213,7 +213,7 @@
     {
       "id": "offline-announcement",
       "name": "Post on Discord when your stream ends",
-      "trigger": "stream.offline",
+      "trigger": "stream.ended",
       "steps": [
         {
           "id": "announce",

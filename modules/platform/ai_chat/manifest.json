@@ -2,7 +2,7 @@
   "id": "woofx3_ai_chat",
   "name": "AI Chat",
   "author": "WolfyMaster LLC",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "category": "platform",
   "description": "Gives chat an AI helper that answers !ask questions and @mentions, and can write lines for you. Uses your own AI account.",
   "taxonomy": [
@@ -172,7 +172,7 @@
     {
       "id": "answer-mentions",
       "name": "AI answers @mentions",
-      "trigger": "user.message",
+      "trigger": "chat.message.posted",
       "steps": [
         {
           "id": "answer",

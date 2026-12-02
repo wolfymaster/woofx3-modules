@@ -55,7 +55,7 @@ function toEvent(envelope) {
     switch (envelope.type) {
         case "DONATION": {
             return {
-                type: "fourthwall.donation",
+                type: "fourthwall.donation.received",
                 data: Object.assign(common, buyer(data), money(data.amounts && data.amounts.total)),
             };
         }

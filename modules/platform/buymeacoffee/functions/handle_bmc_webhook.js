@@ -56,7 +56,7 @@ function toEvent(envelope) {
     switch (envelope.type) {
         case "donation.created": {
             return {
-                type: "buymeacoffee.donation",
+                type: "buymeacoffee.donation.received",
                 data: Object.assign(common, money(data), {
                     message: note(data),
                     coffeeCount: Number(data.coffee_count) || 0,

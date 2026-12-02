@@ -2,7 +2,7 @@
   "id": "woofx3_obs",
   "name": "OBS",
   "author": "WolfyMaster LLC",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "category": "platform",
   "description": "Switch OBS scenes, show or hide sources, mute audio, and put a web page on screen.",
   "taxonomy": [
@@ -118,7 +118,7 @@
           "source": {
             "kind": "internal",
             "request": {
-              "event": "barkloader.module.field_options",
+              "event": "barkloader.field_options.get",
               "payload": {
                 "moduleId": "woofx3_obs",
                 "functionId": "listScenes"
@@ -158,7 +158,7 @@
           "source": {
             "kind": "internal",
             "request": {
-              "event": "barkloader.module.field_options",
+              "event": "barkloader.field_options.get",
               "payload": {
                 "moduleId": "woofx3_obs",
                 "functionId": "listSources"
@@ -197,7 +197,7 @@
           "source": {
             "kind": "internal",
             "request": {
-              "event": "barkloader.module.field_options",
+              "event": "barkloader.field_options.get",
               "payload": {
                 "moduleId": "woofx3_obs",
                 "functionId": "listScenes"
@@ -237,7 +237,7 @@
           "source": {
             "kind": "internal",
             "request": {
-              "event": "barkloader.module.field_options",
+              "event": "barkloader.field_options.get",
               "payload": {
                 "moduleId": "woofx3_obs",
                 "functionId": "listInputs"
@@ -299,7 +299,7 @@
           "source": {
             "kind": "internal",
             "request": {
-              "event": "barkloader.module.field_options",
+              "event": "barkloader.field_options.get",
               "payload": {
                 "moduleId": "woofx3_obs",
                 "functionId": "listScenes"
