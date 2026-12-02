@@ -2,7 +2,7 @@
 
 var STREAM_STARTED_KEY = "stream_started_at";
 
-// Runs from the bundled workflow on stream.online. Twitch's own start time is
+// Runs from the bundled workflow on stream.started. Twitch's own start time is
 // preferred over "now": the event can arrive late, and a restart of the
 // engine mid-stream would otherwise reset the clock.
 /** @param {import("@woofx3/module-sdk/function-ctx").Ctx} ctx */
@@ -15,7 +15,7 @@ function recordStreamStart(ctx) {
     return { ok: true, startedAt: startedAt };
 }
 
-// Runs from the bundled workflow on stream.offline. Storage has no delete,
+// Runs from the bundled workflow on stream.ended. Storage has no delete,
 // so an empty string stands for "offline".
 /** @param {import("@woofx3/module-sdk/function-ctx").Ctx} ctx */
 function clearStreamStart(ctx) {

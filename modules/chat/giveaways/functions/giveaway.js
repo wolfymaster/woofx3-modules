@@ -23,7 +23,7 @@ var MAX_SUBSCRIBER_LUCK = 10;
 
 var EVENT_STARTED = "giveaways.started";
 var EVENT_ENTERED = "giveaways.entered";
-var EVENT_WINNER = "giveaways.winner";
+var EVENT_WINNER = "giveaways.winner.drawn";
 
 /** @param {import("@woofx3/module-sdk/function-ctx").Ctx} ctx */
 function handle_chat_message(ctx) {
