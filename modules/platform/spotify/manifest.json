@@ -2,7 +2,7 @@
   "id": "woofx3_spotify",
   "name": "Spotify Song Request",
   "author": "WolfyMaster LLC",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "category": "platform",
   "description": "Let viewers add songs to your Spotify queue with !sr, and show what's playing.",
   "functions": [
@@ -46,7 +46,7 @@
           "source": {
             "kind": "internal",
             "request": {
-              "event": "barkloader.module.field_options",
+              "event": "barkloader.field_options.get",
               "payload": {
                 "moduleId": "woofx3_spotify",
                 "functionId": "get_devices"
@@ -78,7 +78,7 @@
       "name": "Someone uses !sr",
       "description": "A viewer asks for a song in chat.",
       "type": "eventbus",
-      "event": "chat.command.sr",
+      "event": "command.sr.invoked",
       "category": "chat"
     }
   ],

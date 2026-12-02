@@ -6,7 +6,7 @@ The `bmc_webhook` trigger receives Buy Me a Coffee's HTTP deliveries; every requ
 
 | Event | Extra fields |
 |---|---|
-| `buymeacoffee.donation` | `coffeeCount` |
+| `buymeacoffee.donation.received` | `coffeeCount` |
 | `buymeacoffee.membership.started` | `levelName`, `interval` (`month` or `year`) |
 | `buymeacoffee.membership.cancelled` | `supporterName`, `levelName`, `isTest`, `eventId` only |
 

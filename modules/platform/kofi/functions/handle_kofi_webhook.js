@@ -103,11 +103,11 @@ function toEvent(p) {
 
     switch (p.type) {
         case "Donation": {
-            return { type: "kofi.donation", data: common };
+            return { type: "kofi.donation.received", data: common };
         }
         case "Subscription": {
             return {
-                type: "kofi.subscription",
+                type: "kofi.subscription.paid",
                 data: Object.assign(common, {
                     tierName: String(p.tier_name || ""),
                     isFirstPayment: p.is_first_subscription_payment === true,
@@ -121,12 +121,12 @@ function toEvent(p) {
                 count += Number(items[i] && items[i].quantity) || 1;
             }
             return {
-                type: "kofi.shop_order",
+                type: "kofi.order.placed",
                 data: Object.assign(common, { itemCount: count }),
             };
         }
         case "Commission": {
-            return { type: "kofi.commission", data: common };
+            return { type: "kofi.commission.ordered", data: common };
         }
         default: {
             return null;

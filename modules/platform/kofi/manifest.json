@@ -2,7 +2,7 @@
   "id": "woofx3_kofi",
   "name": "Ko-fi",
   "author": "WolfyMaster LLC",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "category": "platform",
   "description": "Know when someone tips, joins or renews a membership, buys from your shop, or orders a commission.",
   "taxonomy": [
@@ -39,7 +39,7 @@
       "name": "Someone tips on Ko-fi",
       "description": "When someone sends a one-time tip on Ko-fi.",
       "type": "eventbus",
-      "event": "kofi.donation",
+      "event": "kofi.donation.received",
       "sentence": "Someone tips on Ko-fi",
       "taxonomy": [
         "platform.kofi",
@@ -103,7 +103,7 @@
       "name": "Someone pays for a Ko-fi membership",
       "description": "When someone starts a membership or monthly tip, and again on each renewal.",
       "type": "eventbus",
-      "event": "kofi.subscription",
+      "event": "kofi.subscription.paid",
       "sentence": "Someone pays for a Ko-fi membership",
       "taxonomy": [
         "platform.kofi",
@@ -177,7 +177,7 @@
       "name": "Someone buys from your Ko-fi shop",
       "description": "When someone buys from your Ko-fi shop.",
       "type": "eventbus",
-      "event": "kofi.shop_order",
+      "event": "kofi.order.placed",
       "sentence": "Someone buys from your Ko-fi shop",
       "taxonomy": [
         "platform.kofi",
@@ -248,7 +248,7 @@
       "name": "Someone orders a commission",
       "description": "When someone orders a commission on Ko-fi.",
       "type": "eventbus",
-      "event": "kofi.commission",
+      "event": "kofi.commission.ordered",
       "sentence": "Someone orders a Ko-fi commission",
       "taxonomy": [
         "platform.kofi",

@@ -6,9 +6,9 @@ The `kofi_webhook` trigger receives Ko-fi's HTTP deliveries; every request is ch
 
 | Event | Extra fields |
 |---|---|
-| `kofi.donation` | none |
-| `kofi.subscription` | `tierName` (empty for a plain monthly tip), `isFirstPayment` (false on renewal) |
-| `kofi.shop_order` | `itemCount` |
-| `kofi.commission` | none |
+| `kofi.donation.received` | none |
+| `kofi.subscription.paid` | `tierName` (empty for a plain monthly tip), `isFirstPayment` (false on renewal) |
+| `kofi.order.placed` | `itemCount` |
+| `kofi.commission.ordered` | none |
 
 Shared fields: `messageId` (a retried delivery carries the same id), `fromName` ("Anonymous" when private), `message` (empty when none or private), `isPublic`, `amount` (main currency unit), `amountDisplay` (two decimals, no symbol), `currency` (ISO 4217), `url`.
