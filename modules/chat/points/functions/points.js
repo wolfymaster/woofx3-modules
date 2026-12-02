@@ -35,7 +35,7 @@ var MAX_EVENTS = 16;
 // ---------------------------------------------------------------------------
 
 /**
- * Runs on every chat message (the bundled workflow binds it to user.message):
+ * Runs on every chat message (the bundled workflow binds it to chat.message.posted):
  * awards chat points, then answers any points command in the message.
  * Commands are handled here rather than as manifest commands because the
  * command event carries only the chatter's name, and !addpoints must know

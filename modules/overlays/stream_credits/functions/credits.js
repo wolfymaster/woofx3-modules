@@ -26,7 +26,7 @@ var STORE_OPTIONS = { clearOnSessionEnd: true };
 // Event entry points (run by the module's own workflows)
 // ---------------------------------------------------------------------------
 
-/** channel.cheer: { userName, isAnonymous, amount } */
+/** bits.cheered: { userName, isAnonymous, amount } */
 function record_cheer(ctx) {
     var data = eventData(ctx);
     var bits = wholeNumber(data.amount);
@@ -40,7 +40,7 @@ function record_cheer(ctx) {
     return { supporters: list.length };
 }
 
-/** channel.subscriptionGift: { gifterName, isAnonymous, amount } */
+/** subscription.gifted: { gifterName, isAnonymous, amount } */
 function record_gift(ctx) {
     var data = eventData(ctx);
     var count = wholeNumber(data.amount);
@@ -54,7 +54,7 @@ function record_gift(ctx) {
     return { supporters: list.length };
 }
 
-/** channel.raid: { fromBroadcasterUserName, viewers } */
+/** raid.received: { fromBroadcasterUserName, viewers } */
 function record_raid(ctx) {
     var data = eventData(ctx);
     var who = person(data.fromBroadcasterUserName);
@@ -69,7 +69,7 @@ function record_raid(ctx) {
 }
 
 /**
- * user.message: adds the chatter the first time they speak, and lets
+ * chat.message.posted: adds the chatter the first time they speak, and lets
  * moderators clear the credits with !resetcredits. Most messages come from
  * someone already listed, and those return without writing, so chat doesn't
  * churn storage (and every widget watching it) on each line.

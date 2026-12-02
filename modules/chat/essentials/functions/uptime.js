@@ -1,7 +1,7 @@
 /// <reference types="@woofx3/module-sdk/function-ctx" />
 
 // The start time is kept by recordStreamStart/clearStreamStart, which the
-// module's bundled workflows run on stream.online and stream.offline. Storage
+// module's bundled workflows run on stream.started and stream.ended. Storage
 // has no delete, so "offline" is an empty string rather than a missing key;
 // a missing key means the module has never seen the stream start at all.
 var STREAM_STARTED_KEY = "stream_started_at";

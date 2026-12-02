@@ -2,7 +2,7 @@
   "id": "woofx3_timed_messages",
   "name": "Timed Messages",
   "author": "WolfyMaster LLC",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "category": "chat",
   "description": "Posts your reminders in chat on a timer while you're live, but only when chat is active.",
   "taxonomy": [
@@ -141,7 +141,7 @@
     {
       "id": "count-chat-lines",
       "name": "Timed messages: count chat activity",
-      "trigger": "user.message",
+      "trigger": "chat.message.posted",
       "steps": [
         {
           "id": "count",
@@ -153,7 +153,7 @@
     {
       "id": "stream-online",
       "name": "Timed messages: stream started",
-      "trigger": "stream.online",
+      "trigger": "stream.started",
       "steps": [
         {
           "id": "live",
@@ -168,7 +168,7 @@
     {
       "id": "stream-offline",
       "name": "Timed messages: stream ended",
-      "trigger": "stream.offline",
+      "trigger": "stream.ended",
       "steps": [
         {
           "id": "offline",
