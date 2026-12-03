@@ -2,7 +2,7 @@
   "id": "woofx3_kofi",
   "name": "Ko-fi",
   "author": "WolfyMaster LLC",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "eventNamespace": "kofi",
   "category": "platform",
   "description": "Know when someone tips, joins or renews a membership, buys from your shop, or orders a commission.",

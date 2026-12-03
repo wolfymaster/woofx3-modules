@@ -2,7 +2,7 @@
   "id": "woofx3_buymeacoffee",
   "name": "Buy Me a Coffee",
   "author": "WolfyMaster LLC",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "eventNamespace": "buymeacoffee",
   "category": "platform",
   "description": "Know when someone buys you a coffee, joins your membership, or cancels it, and react on stream.",
