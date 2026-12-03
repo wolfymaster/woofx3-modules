@@ -2,7 +2,8 @@
   "id": "woofx3_points",
   "name": "Loyalty Points",
   "author": "WolfyMaster LLC",
-  "version": "0.1.3",
+  "version": "0.1.4",
+  "eventNamespace": "points",
   "category": "chat",
   "taxonomy": [
     "chat.loyalty"

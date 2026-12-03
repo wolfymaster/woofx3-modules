@@ -2,7 +2,8 @@
   "id": "woofx3_buymeacoffee",
   "name": "Buy Me a Coffee",
   "author": "WolfyMaster LLC",
-  "version": "0.2.2",
+  "version": "0.3.0",
+  "eventNamespace": "buymeacoffee",
   "category": "platform",
   "description": "Know when someone buys you a coffee, joins your membership, or cancels it, and react on stream.",
   "taxonomy": [
@@ -40,6 +41,7 @@
       "description": "When someone buys you a coffee.",
       "type": "eventbus",
       "event": "buymeacoffee.donation.received",
+      "platform": "buymeacoffee",
       "sentence": "Someone buys you a coffee",
       "taxonomy": [
         "platform.buymeacoffee",
@@ -106,6 +108,7 @@
       "description": "When someone joins one of your memberships.",
       "type": "eventbus",
       "event": "buymeacoffee.membership.started",
+      "platform": "buymeacoffee",
       "sentence": "Someone joins your Buy Me a Coffee membership",
       "taxonomy": [
         "platform.buymeacoffee",
@@ -178,6 +181,7 @@
       "description": "When someone cancels one of your memberships.",
       "type": "eventbus",
       "event": "buymeacoffee.membership.cancelled",
+      "platform": "buymeacoffee",
       "sentence": "Someone cancels their Buy Me a Coffee membership",
       "taxonomy": [
         "platform.buymeacoffee"
