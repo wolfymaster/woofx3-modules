@@ -3,6 +3,7 @@
   "name": "Fourthwall",
   "author": "WolfyMaster LLC",
   "version": "0.3.0",
+  "eventNamespace": "fourthwall",
   "category": "platform",
   "description": "Know when someone donates, orders merch, buys gifts for your community, or joins your membership.",
   "taxonomy": [
