@@ -40,6 +40,7 @@
       "description": "When someone donates through your Fourthwall shop.",
       "type": "eventbus",
       "event": "fourthwall.donation.received",
+      "platform": "fourthwall",
       "sentence": "Someone donates on Fourthwall",
       "taxonomy": [
         "platform.fourthwall",
@@ -98,6 +99,7 @@
       "description": "When someone buys merch from your Fourthwall shop.",
       "type": "eventbus",
       "event": "fourthwall.order.placed",
+      "platform": "fourthwall",
       "sentence": "Someone orders your merch",
       "taxonomy": [
         "platform.fourthwall",
@@ -169,6 +171,7 @@
       "description": "When someone buys items to give away to your community.",
       "type": "eventbus",
       "event": "fourthwall.gift.purchased",
+      "platform": "fourthwall",
       "sentence": "Someone buys gifts for your community",
       "taxonomy": [
         "platform.fourthwall",
@@ -240,6 +243,7 @@
       "description": "When someone joins your Fourthwall membership.",
       "type": "eventbus",
       "event": "fourthwall.subscription.purchased",
+      "platform": "fourthwall",
       "sentence": "Someone joins your Fourthwall membership",
       "taxonomy": [
         "platform.fourthwall",
