@@ -43,7 +43,6 @@ cheer for their viewers alongside your own.
 
 ### Jobs woofx3 can do for you
 
-- **Send a chat message.** Thank a new follower or welcome a raid.
 - **Give a shoutout.** Share another streamer's channel with your viewers.
   Twitch allows one shoutout every two minutes, so each one waits its turn. If
   three raids land at once, every raider still gets theirs. See the line in
