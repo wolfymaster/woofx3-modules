@@ -56,6 +56,12 @@
         {
           "id": "run",
           "action": "dadjoke"
+        },
+        {
+          "action": "woofx3:action:chat.reply",
+          "parameters": {
+            "message": "${run.message}"
+          }
         }
       ]
     }
