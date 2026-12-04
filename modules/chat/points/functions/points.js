@@ -52,13 +52,13 @@ function handle_chat_message(ctx) {
     var membership = data.membership || {};
 
     if (!chatterId || !chatterName) {
-        return finish(run, { handled: false, reason: "not a chat message" });
+        return finish(run, { handled: false, reason: "not a chat message", message: "" });
     }
 
     rememberName(run, chatterId, chatterName);
     var earned = awardChatPoints(run, chatterId, chatterName, membership);
 
-    var outcome = { handled: true, earned: earned, command: "" };
+    var outcome = { handled: true, earned: earned, command: "", message: "" };
     if (message.charAt(0) === "!") {
         outcome.command = runCommand(run, chatterId, chatterName, membership, message);
     }
@@ -471,20 +471,22 @@ function queueEvent(run, name, points, delta, reason) {
     });
 }
 
-// Hand back the value along with any points.changed events. An engine
-// without ctx.result just gets the value.
+// Hand back the value along with any points.changed events, and the line the
+// run wants said in chat as `message`: a "Send chat message" step after the
+// function posts it. An engine without ctx.result just gets the value.
 function finish(run, value) {
+    if (run.message) {
+        value.message = run.message;
+    }
     if (run.events.length > 0 && typeof run.ctx.result === "function") {
         return run.ctx.result(value, run.events);
     }
     return value;
 }
 
+// A run answers at most one command, so there is one line to say.
 function say(run, text) {
-    if (!run.ctx.chat || typeof run.ctx.chat.sendMessage !== "function") {
-        throw new Error("ctx.chat.sendMessage is not available on this engine.");
-    }
-    run.ctx.chat.sendMessage(text);
+    run.message = text;
 }
 
 function currencyName(run) {
