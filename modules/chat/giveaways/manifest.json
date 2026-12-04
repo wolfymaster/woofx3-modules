@@ -277,6 +277,34 @@
           "id": "giveaway",
           "type": "action",
           "action": "handle_chat_message"
+        },
+        {
+          "id": "has-reply",
+          "type": "condition",
+          "dependsOn": [
+            "giveaway"
+          ],
+          "conditions": [
+            {
+              "field": "${giveaway.message}",
+              "operator": "ne",
+              "value": ""
+            }
+          ],
+          "onTrue": [
+            "reply"
+          ]
+        },
+        {
+          "id": "reply",
+          "type": "action",
+          "dependsOn": [
+            "has-reply"
+          ],
+          "action": "woofx3:action:chat.reply",
+          "parameters": {
+            "message": "${giveaway.message}"
+          }
         }
       ]
     }
