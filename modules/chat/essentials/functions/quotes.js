@@ -151,13 +151,9 @@ function inputText(ctx, paramKey) {
     return typeof data.text === "string" ? data.text.trim() : "";
 }
 
-// A command's actions reach chat only through the chat extension: the
-// command path does not turn a returned ctx.response into a reply. The same
-// text rides on the result for a workflow to reuse as ${step.message}.
+// The message is returned, not posted: a "Send chat message" step after this
+// function reads it as ${step.message}.
 function reply(ctx, ok, message) {
-    if (ctx.chat && typeof ctx.chat.sendMessage === "function") {
-        ctx.chat.sendMessage(message);
-    }
     var result = ctx.response(ok, message);
     result.ok = ok;
     return result;
