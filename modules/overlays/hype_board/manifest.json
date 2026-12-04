@@ -227,7 +227,7 @@
     { "id": "count-fourthwall", "name": "Hype Board: count Fourthwall tips", "trigger": "fourthwall.donation.received", "steps": [ { "id": "count", "action": "record_tip" } ] },
     { "id": "stream-online", "name": "Hype Board: stream went live", "trigger": "stream.started", "steps": [ { "id": "live", "action": "set_live", "parameters": { "live": true } } ] },
     { "id": "stream-offline", "name": "Hype Board: stream ended", "trigger": "stream.ended", "steps": [ { "id": "offline", "action": "set_live", "parameters": { "live": false } } ] },
-    { "id": "chat-commands", "name": "Hype Board: chat commands", "trigger": "chat.message.posted", "steps": [ { "id": "chat", "action": "handle_chat" } ] },
+    { "id": "chat-commands", "name": "Hype Board: chat commands", "trigger": "chat.message.posted", "steps": [ { "id": "chat", "action": "handle_chat" }, { "id": "has-reply", "type": "condition", "dependsOn": [ "chat" ], "conditions": [ { "field": "${chat.message}", "operator": "ne", "value": "" } ], "onTrue": [ "reply" ] }, { "id": "reply", "type": "action", "dependsOn": [ "has-reply" ], "action": "woofx3:action:chat.reply", "parameters": { "message": "${chat.message}" } } ] },
     { "id": "timer-started", "name": "Hype Board: subathon timer started", "trigger": "timer.started", "steps": [ { "id": "follow", "action": "sync_timer" } ] },
     { "id": "timer-paused", "name": "Hype Board: subathon timer paused", "trigger": "timer.paused", "steps": [ { "id": "follow", "action": "sync_timer" } ] },
     { "id": "timer-ended", "name": "Hype Board: subathon timer ran out", "trigger": "timer.ended", "steps": [ { "id": "follow", "action": "sync_timer" } ] }
