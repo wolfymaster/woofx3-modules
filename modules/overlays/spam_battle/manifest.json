@@ -2,7 +2,7 @@
   "id": "woofx3_spam_battle",
   "name": "Spam Battle",
   "author": "WolfyMaster LLC",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "eventNamespace": "spam_battle",
   "category": "overlay",
   "description": "A timed chat battle: viewers spam their favorite streamer's name and the top names race on screen until a winner is crowned.",
@@ -194,9 +194,9 @@
     }
   ],
   "workflows": [
-    { "id": "count-votes", "name": "Spam Battle: count votes", "trigger": "chat.message.posted", "steps": [ { "id": "chat", "action": "handle_chat" } ] },
-    { "id": "timer-started", "name": "Spam Battle: timer started", "trigger": "timer.started", "steps": [ { "id": "follow", "action": "sync_timer" } ] },
-    { "id": "timer-ended", "name": "Spam Battle: time's up", "trigger": "timer.ended", "steps": [ { "id": "follow", "action": "sync_timer" } ] }
+    { "id": "count-votes", "name": "Spam Battle: count votes", "trigger": "chat.message.posted", "steps": [ { "id": "chat", "action": "handle_chat" }, { "id": "has-reply", "type": "condition", "dependsOn": [ "chat" ], "conditions": [ { "field": "${chat.message}", "operator": "ne", "value": "" } ], "onTrue": [ "reply" ] }, { "id": "reply", "type": "action", "dependsOn": [ "has-reply" ], "action": "woofx3:action:chat.reply", "parameters": { "message": "${chat.message}" } } ] },
+    { "id": "timer-started", "name": "Spam Battle: timer started", "trigger": "timer.started", "steps": [ { "id": "follow", "action": "sync_timer" }, { "id": "has-reply", "type": "condition", "dependsOn": [ "follow" ], "conditions": [ { "field": "${follow.message}", "operator": "ne", "value": "" } ], "onTrue": [ "reply" ] }, { "id": "reply", "type": "action", "dependsOn": [ "has-reply" ], "action": "woofx3:action:chat.reply", "parameters": { "message": "${follow.message}" } } ] },
+    { "id": "timer-ended", "name": "Spam Battle: time's up", "trigger": "timer.ended", "steps": [ { "id": "follow", "action": "sync_timer" }, { "id": "has-reply", "type": "condition", "dependsOn": [ "follow" ], "conditions": [ { "field": "${follow.message}", "operator": "ne", "value": "" } ], "onTrue": [ "reply" ] }, { "id": "reply", "type": "action", "dependsOn": [ "has-reply" ], "action": "woofx3:action:chat.reply", "parameters": { "message": "${follow.message}" } } ] }
   ],
   "widgets": [
     {

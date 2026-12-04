@@ -186,68 +186,55 @@ function handle_chat_message(ctx) {
             return { command: "" };
         }
         resetBoard(ctx);
-        say(ctx, "The Hype Board is back to zero. Let's go!");
-        return { command: "resetboard" };
+        return { command: "resetboard", message: "The Hype Board is back to zero. Let's go!" };
     }
 
     var timer = linkedTimer(ctx);
     if (!timer) {
-        say(ctx, "The Hype Board has no subathon timer picked yet.");
-        return { command: "subathon" };
+        return { command: "subathon", message: "The Hype Board has no subathon timer picked yet." };
     }
 
     if (sub === "" || !isMod) {
-        say(ctx, timerStatusLine(ctx, timer));
-        return { command: "subathon" };
+        return { command: "subathon", message: timerStatusLine(ctx, timer) };
     }
 
     switch (sub) {
         case "start": {
             var length = words[2] ? parseDuration(words[2]) : null;
             if (words[2] && (length === null || length <= 0)) {
-                say(ctx, "Try !subathon start 4h, 90m or 1h30m.");
-                return { command: "subathon start" };
+                return { command: "subathon start", message: "Try !subathon start 4h, 90m or 1h30m." };
             }
             var started = startSubathon(ctx, timer, length);
-            say(ctx, "The subathon is on! " + formatDuration(started.remaining * 1000) + " on the clock.");
-            return { command: "subathon start" };
+            return { command: "subathon start", message: "The subathon is on! " + formatDuration(started.remaining * 1000) + " on the clock." };
         }
         case "pause":
             if (readSubathon(ctx).state.active && runTimer(ctx, timer, "get").running) {
                 var held = pauseTimer(ctx, timer, "mod");
-                say(ctx, "Subathon timer paused at " + formatDuration(held.remaining * 1000) + ".");
-            } else {
-                say(ctx, timerStatusLine(ctx, timer));
+                return { command: "subathon pause", message: "Subathon timer paused at " + formatDuration(held.remaining * 1000) + "." };
             }
-            return { command: "subathon pause" };
+            return { command: "subathon pause", message: timerStatusLine(ctx, timer) };
         case "resume":
             if (readSubathon(ctx).state.active && runTimer(ctx, timer, "get").remaining > 0) {
                 resumeTimer(ctx, timer);
             }
-            say(ctx, timerStatusLine(ctx, timer));
-            return { command: "subathon resume" };
+            return { command: "subathon resume", message: timerStatusLine(ctx, timer) };
         case "add":
         case "remove": {
             var amount = words[2] ? parseDuration(words[2]) : null;
             if (amount === null || amount <= 0) {
-                say(ctx, "Try !subathon " + sub + " 10m.");
-                return { command: "subathon " + sub };
+                return { command: "subathon " + sub, message: "Try !subathon " + sub + " 10m." };
             }
             if (!moderatorAddTime(ctx, timer, sub === "add" ? amount : -amount)) {
-                say(ctx, "There's no subathon running. Start one with !subathon start.");
-                return { command: "subathon " + sub };
+                return { command: "subathon " + sub, message: "There's no subathon running. Start one with !subathon start." };
             }
-            say(ctx, (sub === "add" ? "Added " : "Took away ") + formatDuration(amount) + ". " + timerStatusLine(ctx, timer));
-            return { command: "subathon " + sub };
+            return { command: "subathon " + sub, message: (sub === "add" ? "Added " : "Took away ") + formatDuration(amount) + ". " + timerStatusLine(ctx, timer) };
         }
         case "end":
         case "stop":
             endSubathon(ctx, timer);
-            say(ctx, "The subathon timer is done. Thank you all!");
-            return { command: "subathon end" };
+            return { command: "subathon end", message: "The subathon timer is done. Thank you all!" };
         default:
-            say(ctx, "Subathon commands: start, pause, resume, add, remove, end.");
-            return { command: "subathon" };
+            return { command: "subathon", message: "Subathon commands: start, pause, resume, add, remove, end." };
     }
 }
 
@@ -648,13 +635,6 @@ function toggle(ctx, id, fallback) {
 function currencySymbol(ctx) {
     var s = moduleSettings(ctx).currencySymbol;
     return typeof s === "string" ? s : "$";
-}
-
-function say(ctx, text) {
-    if (!ctx.chat || typeof ctx.chat.sendMessage !== "function") {
-        throw new Error("ctx.chat.sendMessage is not available on this engine.");
-    }
-    ctx.chat.sendMessage(text);
 }
 
 function wholeNumber(value) {

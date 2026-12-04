@@ -82,8 +82,7 @@ function handle_chat_message(ctx) {
     if (message.split(/\s+/)[0].toLowerCase() === "!resetcredits") {
         if (membership.isModerator === true || membership.isBroadcaster === true) {
             resetCredits(ctx);
-            say(ctx, "The stream credits are wiped clean. Fresh start!");
-            return { command: "resetcredits", added: false };
+            return { command: "resetcredits", added: false, message: "The stream credits are wiped clean. Fresh start!" };
         }
     }
 
@@ -188,13 +187,6 @@ function ignoredNames(ctx) {
 
 function eventData(ctx) {
     return (ctx.event && ctx.event.data) || {};
-}
-
-function say(ctx, text) {
-    if (!ctx.chat || typeof ctx.chat.sendMessage !== "function") {
-        throw new Error("ctx.chat.sendMessage is not available on this engine.");
-    }
-    ctx.chat.sendMessage(text);
 }
 
 function wholeNumber(value) {

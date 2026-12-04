@@ -2,7 +2,7 @@
   "id": "woofx3_stream_credits",
   "name": "Stream Credits",
   "author": "WolfyMaster LLC",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "category": "overlay",
   "description": "End-of-stream credits thanking everyone who cheered, gifted subs, raided or chatted.",
   "taxonomy": [
@@ -80,7 +80,7 @@
     { "id": "credit-cheers", "name": "Stream Credits: cheers", "trigger": "bits.cheered", "steps": [ { "id": "credit", "action": "record_cheer" } ] },
     { "id": "credit-gifts", "name": "Stream Credits: gift subs", "trigger": "subscription.gifted", "steps": [ { "id": "credit", "action": "record_gift" } ] },
     { "id": "credit-raids", "name": "Stream Credits: raids", "trigger": "raid.received", "steps": [ { "id": "credit", "action": "record_raid" } ] },
-    { "id": "credit-chatters", "name": "Stream Credits: chatters", "trigger": "chat.message.posted", "steps": [ { "id": "chat", "action": "handle_chat" } ] }
+    { "id": "credit-chatters", "name": "Stream Credits: chatters", "trigger": "chat.message.posted", "steps": [ { "id": "chat", "action": "handle_chat" }, { "id": "has-reply", "type": "condition", "dependsOn": [ "chat" ], "conditions": [ { "field": "${chat.message}", "operator": "ne", "value": "" } ], "onTrue": [ "reply" ] }, { "id": "reply", "type": "action", "dependsOn": [ "has-reply" ], "action": "woofx3:action:chat.reply", "parameters": { "message": "${chat.message}" } } ] }
   ],
   "widgets": [
     {
