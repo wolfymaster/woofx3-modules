@@ -3,6 +3,7 @@
   "name": "AI Chat",
   "author": "WolfyMaster LLC",
   "version": "0.1.3",
+  "eventNamespace": "ai_chat",
   "category": "platform",
   "description": "Gives chat an AI helper that answers !ask questions and @mentions, and can write lines for you. Uses your own AI account.",
   "taxonomy": [
