@@ -88,15 +88,13 @@ function handle_chat_message(ctx) {
 function handleCommand(ctx, words, isMod) {
     var sub = (words[1] || "").toLowerCase();
     if (!isMod || sub === "") {
-        say(ctx, statusLine(ctx));
-        return { command: "spambattle", counted: "" };
+        return { command: "spambattle", counted: "", message: statusLine(ctx) };
     }
     switch (sub) {
         case "start": {
             var length = words[2] ? parseDuration(words[2]) : null;
             if (words[2] && (length === null || length < 5000)) {
-                say(ctx, "Try !spambattle start 2m, 90s or 1m30s.");
-                return { command: "spambattle start", counted: "" };
+                return { command: "spambattle start", counted: "", message: "Try !spambattle start 2m, 90s or 1m30s." };
             }
             return respond(ctx, startBattle(ctx, length), { command: "spambattle start", counted: "" });
         }
@@ -105,11 +103,9 @@ function handleCommand(ctx, words, isMod) {
             return respond(ctx, finishNow(ctx), { command: "spambattle end", counted: "" });
         case "cancel":
             cancelBattle(ctx);
-            say(ctx, "The Spam Battle was called off. No winner this time.");
-            return { command: "spambattle cancel", counted: "" };
+            return { command: "spambattle cancel", counted: "", message: "The Spam Battle was called off. No winner this time." };
         default:
-            say(ctx, "Spam Battle commands: start, end, cancel.");
-            return { command: "spambattle", counted: "" };
+            return { command: "spambattle", counted: "", message: "Spam Battle commands: start, end, cancel." };
     }
 }
 
@@ -257,8 +253,9 @@ function startBattle(ctx, lengthMs) {
     return opened;
 }
 
-// Writes a fresh live battle and tells chat. Like every lifecycle step here,
-// returns { value, events } for an entry point to hand to respond().
+// Writes a fresh live battle. Like every lifecycle step here, returns
+// { value, events } for an entry point to hand to respond(); value.message is
+// what chat should hear, for a workflow step to post.
 function openBattle(ctx, lengthMs) {
     ctx.schedule.cancel("show_winner", "winner");
     var fresh = emptyBattle();
@@ -270,14 +267,8 @@ function openBattle(ctx, lengthMs) {
     fresh.startedAt = Date.now();
     ctx.storage.set("battle", JSON.stringify(fresh), SESSION);
 
-    if (fresh.callout) {
-        say(ctx, fresh.callout);
-    }
-    if (fresh.prize) {
-        say(ctx, fresh.prize);
-    }
     return {
-        value: { round: fresh.round },
+        value: { round: fresh.round, message: [fresh.callout, fresh.prize].filter(Boolean).join(" ") },
         events: [{ type: EVENT_STARTED, data: { seconds: Math.round(fresh.lengthMs / 1000), prize: fresh.prize } }]
     };
 }
@@ -307,17 +298,18 @@ function finishBattle(ctx) {
 
     var battle = outcome.battle;
     var w = battle.winner;
+    var message;
     if (w) {
-        say(ctx, "Time's up! " + w.name + " wins the Spam Battle with " + w.percent + "% of the vote! " + channelUrl(w.login));
+        message = "Time's up! " + w.name + " wins the Spam Battle with " + w.percent + "% of the vote! " + channelUrl(w.login);
         if (toggle(ctx, "showInObs", true)) {
             var delay = setting(ctx, "obsDelaySeconds", DEFAULT_OBS_DELAY_SECONDS);
             ctx.schedule.at("show_winner", "winner", Date.now() + delay * 1000, { round: battle.round });
         }
     } else {
-        say(ctx, "Time's up! Nobody spammed a streamer this time.");
+        message = "Time's up! Nobody spammed a streamer this time.";
     }
     return {
-        value: { winnerLogin: w ? w.login : "", ended: true },
+        value: { winnerLogin: w ? w.login : "", ended: true, message: message },
         events: [{
             type: EVENT_ENDED,
             data: {
@@ -340,7 +332,7 @@ function finishNow(ctx) {
     var timer = linkedTimer(ctx);
     var finished = finishBattle(ctx);
     if (!finished.value.ended) {
-        say(ctx, "There's no Spam Battle running. Start one with !spambattle start.");
+        finished.value.message = "There's no Spam Battle running. Start one with !spambattle start.";
     }
     if (timer) {
         runTimer(ctx, timer, "pause");
@@ -621,13 +613,6 @@ function toggle(ctx, id, fallback) {
         return fallback;
     }
     return v === true || v === "true";
-}
-
-function say(ctx, text) {
-    if (!ctx.chat || typeof ctx.chat.sendMessage !== "function") {
-        throw new Error("ctx.chat.sendMessage is not available on this engine.");
-    }
-    ctx.chat.sendMessage(text);
 }
 
 function parseJson(raw) {
