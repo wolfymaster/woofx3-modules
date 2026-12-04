@@ -2,7 +2,7 @@
   "id": "woofx3_twitch",
   "name": "Twitch Platform",
   "author": "WolfyMaster LLC",
-  "version": "0.16.2",
+  "version": "0.17.0",
   "category": "platform",
   "description": "React to follows, subs, cheers, raids and more on Twitch, and run Twitch jobs like clips and shoutouts.",
   "permissions": [
@@ -2471,13 +2471,6 @@
   ],
   "functions": [
     {
-      "id": "sendChatMessage",
-      "name": "Send chat message",
-      "runtime": "js",
-      "path": "functions/sendChatMessage.js",
-      "entryPoint": "sendChatMessage"
-    },
-    {
       "id": "shoutout",
       "name": "Shoutout a channel",
       "runtime": "js",
@@ -2521,24 +2514,6 @@
     }
   ],
   "actions": [
-    {
-      "id": "twitch.chat.send",
-      "name": "Send chat message",
-      "description": "Send a message to your Twitch chat.",
-      "type": "function",
-      "function": "sendChatMessage",
-      "schema": [
-        {
-          "id": "message",
-          "label": "Message",
-          "type": "text",
-          "required": true,
-          "placeholder": "What should the bot say?",
-          "description": "Up to 500 characters.",
-          "hint": "Can use details from the trigger."
-        }
-      ]
-    },
     {
       "id": "twitch.shoutout",
       "name": "Give a shoutout",
