@@ -2,7 +2,7 @@
   "id": "woofx3_throne",
   "name": "Throne Platform",
   "author": "WolfyMaster LLC",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "eventNamespace": "throne",
   "category": "platform",
   "description": "React when someone buys a gift, chips in, or fully funds a gift on your Throne wishlist.",
@@ -29,7 +29,6 @@
       "description": "Someone buys a gift from your Throne wishlist.",
       "type": "eventbus",
       "event": "throne.gift.purchased",
-      "platform": "throne",
       "taxonomy": ["platform.throne", "alert.gift"],
       "emits": {
         "summary": "{gifterUsername} sent {itemName}",
@@ -54,7 +53,6 @@
       "description": "Someone contributes toward a gift on your wishlist.",
       "type": "eventbus",
       "event": "throne.contribution.purchased",
-      "platform": "throne",
       "taxonomy": ["platform.throne", "alert.contribution"],
       "emits": {
         "summary": "{gifterUsername} contributed {amountDisplay} to {itemName}",
@@ -78,7 +76,6 @@
       "description": "Contributions fully pay for a gift on your wishlist.",
       "type": "eventbus",
       "event": "throne.gift.crowdfunded",
-      "platform": "throne",
       "taxonomy": ["platform.throne", "alert.gift"],
       "emits": {
         "summary": "{itemName} was fully crowdfunded",
