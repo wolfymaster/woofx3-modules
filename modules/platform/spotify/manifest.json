@@ -82,6 +82,12 @@
         {
           "id": "queue_song",
           "action": "song_request"
+        },
+        {
+          "action": "woofx3:action:chat.reply",
+          "parameters": {
+            "message": "${queue_song.message}"
+          }
         }
       ]
     }

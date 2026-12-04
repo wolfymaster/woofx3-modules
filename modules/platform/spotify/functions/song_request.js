@@ -9,9 +9,8 @@ function song_request(ctx) {
     // "{songTitle}", so variables.songTitle is the query when configured).
     // ctx.event.parameters is reserved for workflow-step-authored config
     // (e.g. deviceId below) and is never used for command-derived data.
-    // Every exit point below uses ctx.response(success, message) instead of
-    // ctx.chat.sendMessage — one mechanism instead of two, and it works
-    // whether or not the chat extension happens to be bound.
+    // Every exit point below returns ctx.response(success, message); the
+    // command's chat step posts that message.
     var data = (ctx.event && ctx.event.data) ? ctx.event.data : {};
 
     var variables = data.variables || {};
