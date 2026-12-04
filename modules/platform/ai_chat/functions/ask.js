@@ -144,27 +144,3 @@ function tidyReply(text, maxChars) {
   var space = cut.lastIndexOf(" ");
   return (space > 0 ? cut.slice(0, space) : cut) + "…";
 }
-
-// True, and starts the viewer's cooldown, when they may ask now. Keyed by
-// lower-cased name because chat commands carry only the chatter's name.
-function takeCooldown(ctx, cfg, chatter) {
-  if (cfg.cooldownSeconds <= 0 || !chatter) {
-    return true;
-  }
-  var key = "cooldown:" + chatter.toLowerCase();
-  var now = Date.now();
-  var last = Number(ctx.storage.get(key)) || 0;
-  if (now - last < cfg.cooldownSeconds * 1000) {
-    return false;
-  }
-  ctx.storage.set(key, String(now));
-  return true;
-}
-
-// Posts the answer tagged to the viewer, fitted inside chat's limit.
-function answerInChat(ctx, cfg, chatter, question) {
-  var tag = chatter ? "@" + chatter + " " : "";
-  var reply = askModel(ctx, cfg, question, Math.min(cfg.maxChars, CHAT_LIMIT - tag.length));
-  ctx.chat.sendMessage(tag + reply);
-  return reply;
-}

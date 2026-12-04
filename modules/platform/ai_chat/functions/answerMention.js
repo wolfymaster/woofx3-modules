@@ -1,7 +1,8 @@
 /// <reference types="@woofx3/module-sdk/function-ctx" />
 
 // Runs on every chat message through the module's bundled workflow, and
-// answers only those that @mention the bot while Answer @mentions is on.
+// answers only those that @mention the bot while Answer @mentions is on, by
+// emitting an ai_chat.answered event the module's workflow posts to chat.
 // Every other message returns a skip, which must still be a non-empty object.
 function answerMention(ctx) {
   var data = (ctx.event && ctx.event.data) || {};
@@ -38,8 +39,7 @@ function answerMention(ctx) {
     return { ok: false, reason: "cooldown" };
   }
 
-  var reply = answerInChat(ctx, cfg, chatter, question);
-  return { ok: true, reply: reply };
+  return answerInChat(ctx, cfg, chatter, question);
 }
 
 function escapeRegExp(s) {
@@ -190,10 +190,16 @@ function takeCooldown(ctx, cfg, chatter) {
   return true;
 }
 
-// Posts the answer tagged to the viewer, fitted inside chat's limit.
+// A function never posts to chat. What should be said rides on an event the
+// module's own workflow turns into a chat message, so an outcome that stays
+// silent (a cooldown, a message that isn't a mention) emits nothing.
+function saying(ctx, outcome, text) {
+  return ctx.result(outcome, [{ type: "ai_chat.answered", data: { message: text } }]);
+}
+
+// Answers the viewer, tagged and fitted inside chat's limit.
 function answerInChat(ctx, cfg, chatter, question) {
   var tag = chatter ? "@" + chatter + " " : "";
   var reply = askModel(ctx, cfg, question, Math.min(cfg.maxChars, CHAT_LIMIT - tag.length));
-  ctx.chat.sendMessage(tag + reply);
-  return reply;
+  return saying(ctx, { ok: true, reply: reply }, tag + reply);
 }

@@ -2,7 +2,8 @@
   "id": "woofx3_ai_chat",
   "name": "AI Chat",
   "author": "WolfyMaster LLC",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "eventNamespace": "ai_chat",
   "category": "platform",
   "description": "Gives chat an AI helper that answers !ask questions and @mentions, and can write lines for you. Uses your own AI account.",
   "taxonomy": [
@@ -89,6 +90,28 @@
       "entryPoint": "answerMention"
     }
   ],
+  "triggers": [
+    {
+      "id": "answered",
+      "name": "AI answered",
+      "description": "Fires when the AI has an answer to say in chat, from !ask or an @mention.",
+      "type": "eventbus",
+      "event": "ai_chat.answered",
+      "sentence": "the AI has an answer for chat",
+      "taxonomy": [
+        "platform.ai"
+      ],
+      "emits": {
+        "fields": [
+          {
+            "path": "message",
+            "type": "string",
+            "description": "What to say in chat, with the viewer tagged."
+          }
+        ]
+      }
+    }
+  ],
   "actions": [
     {
       "id": "ai.ask",
@@ -130,12 +153,12 @@
           {
             "path": "ok",
             "type": "boolean",
-            "description": "True when an answer was posted in chat."
+            "description": "True when an answer was sent to chat."
           },
           {
             "path": "reply",
             "type": "string",
-            "description": "The answer posted in chat. Blank if nothing was posted."
+            "description": "The answer sent to chat. Blank if nothing was sent."
           }
         ]
       },
@@ -154,12 +177,12 @@
           {
             "path": "ok",
             "type": "boolean",
-            "description": "True when an answer was posted in chat."
+            "description": "True when an answer was sent to chat."
           },
           {
             "path": "reply",
             "type": "string",
-            "description": "The answer posted in chat. Blank if nothing was posted."
+            "description": "The answer sent to chat. Blank if nothing was sent."
           }
         ]
       },
@@ -178,6 +201,20 @@
           "id": "answer",
           "type": "action",
           "action": "ai.answer_mention"
+        }
+      ]
+    },
+    {
+      "id": "post-answers",
+      "name": "AI posts its answers",
+      "trigger": "ai_chat.answered",
+      "steps": [
+        {
+          "id": "say",
+          "action": "woofx3:action:chat.reply",
+          "parameters": {
+            "message": "${trigger.data.message}"
+          }
         }
       ]
     }

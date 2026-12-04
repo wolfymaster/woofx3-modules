@@ -1,15 +1,18 @@
 /// <reference types="@woofx3/module-sdk/function-ctx" />
 
-// Runs from the !ask command. The reply goes out through ctx.chat: in the
-// command-action path a returned ctx.response never reaches chat.
+// Runs from the !ask command. The reply goes out as an ai_chat.answered event,
+// which the module's workflow posts to chat.
 function answerChatQuestion(ctx) {
   var data = (ctx.event && ctx.event.data) || {};
   var chatter = String(data.chatter || "").trim();
   var question = String(data.text || "").trim();
 
   if (!question) {
-    ctx.chat.sendMessage((chatter ? "@" + chatter + " " : "") + "Ask me anything! Try: !ask what's your favorite game?");
-    return { ok: false, reason: "no question" };
+    return saying(
+      ctx,
+      { ok: false, reason: "no question" },
+      (chatter ? "@" + chatter + " " : "") + "Ask me anything! Try: !ask what's your favorite game?"
+    );
   }
 
   var cfg = readConfig(ctx);
@@ -19,8 +22,7 @@ function answerChatQuestion(ctx) {
     return { ok: false, reason: "cooldown" };
   }
 
-  var reply = answerInChat(ctx, cfg, chatter, question);
-  return { ok: true, reply: reply };
+  return answerInChat(ctx, cfg, chatter, question);
 }
 
 // ---- Shared with the module's other functions; keep the copies identical. ----
@@ -167,10 +169,16 @@ function takeCooldown(ctx, cfg, chatter) {
   return true;
 }
 
-// Posts the answer tagged to the viewer, fitted inside chat's limit.
+// A function never posts to chat. What should be said rides on an event the
+// module's own workflow turns into a chat message, so an outcome that stays
+// silent (a cooldown, a message that isn't a mention) emits nothing.
+function saying(ctx, outcome, text) {
+  return ctx.result(outcome, [{ type: "ai_chat.answered", data: { message: text } }]);
+}
+
+// Answers the viewer, tagged and fitted inside chat's limit.
 function answerInChat(ctx, cfg, chatter, question) {
   var tag = chatter ? "@" + chatter + " " : "";
   var reply = askModel(ctx, cfg, question, Math.min(cfg.maxChars, CHAT_LIMIT - tag.length));
-  ctx.chat.sendMessage(tag + reply);
-  return reply;
+  return saying(ctx, { ok: true, reply: reply }, tag + reply);
 }
