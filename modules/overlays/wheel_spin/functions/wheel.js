@@ -199,18 +199,12 @@ function land_wheel(ctx) {
         return { landed: false };
     }
 
-    // A chat that can't be reached mustn't stop the trigger firing: that's
-    // what the streamer's own workflows wait on.
-    if (toggle(wheel.settings.announce, true)) {
-        try {
-            say(ctx, "The wheel landed on " + landed.item + "!");
-        } catch (err) {
-            ctx.log.warn("wheel spin: couldn't announce the winner of " + target + " in chat: " + str(err && err.message ? err.message : err));
-        }
-    }
+    // Carried on the landed event, which has no calling step to return it to:
+    // a bundled workflow posts it when it is not empty.
+    var announcement = toggle(wheel.settings.announce, true) ? "The wheel landed on " + landed.item + "!" : "";
     return ctx.result({ target: target, landed: true, item: landed.item }, [{
         type: EVENT_LANDED,
-        data: { target: target, item: landed.item, removed: landed.removed === true, count: wheel.items.length }
+        data: { target: target, item: landed.item, removed: landed.removed === true, count: wheel.items.length, announcement: announcement }
     }]);
 }
 
@@ -381,13 +375,6 @@ function toggle(value, fallback) {
         return fallback;
     }
     return value === true || value === "true";
-}
-
-function say(ctx, text) {
-    if (!ctx.chat || typeof ctx.chat.sendMessage !== "function") {
-        throw new Error("ctx.chat.sendMessage is not available on this engine.");
-    }
-    ctx.chat.sendMessage(text);
 }
 
 function str(value) {

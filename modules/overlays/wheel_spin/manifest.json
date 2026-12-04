@@ -154,10 +154,14 @@
           { "path": "target", "type": "string", "description": "Which wheel it was." },
           { "path": "item", "type": "string", "description": "What the wheel landed on.", "example": "Pizza night" },
           { "path": "removed", "type": "boolean", "description": "Whether it was taken off the wheel." },
-          { "path": "count", "type": "number", "description": "Entries left on the wheel." }
+          { "path": "count", "type": "number", "description": "Entries left on the wheel." },
+          { "path": "announcement", "type": "string", "description": "What to say in chat about it. Empty when the wheel's announce setting is off." }
         ]
       }
     }
+  ],
+  "workflows": [
+    { "id": "announce-landing", "name": "Wheel Spin: announce the winner", "trigger": "wheel_spin.landed", "steps": [ { "id": "has-announcement", "type": "condition", "conditions": [ { "field": "${trigger.data.announcement}", "operator": "ne", "value": "" } ], "onTrue": [ "reply" ] }, { "id": "reply", "type": "action", "dependsOn": [ "has-announcement" ], "action": "woofx3:action:chat.reply", "parameters": { "message": "${trigger.data.announcement}" } } ] }
   ],
   "deadlines": [
     {
