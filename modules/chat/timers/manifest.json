@@ -2,7 +2,7 @@
   "id": "woofx3_timed_messages",
   "name": "Timed Messages",
   "author": "WolfyMaster LLC",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "category": "chat",
   "description": "Posts your reminders in chat on a timer while you're live, but only when chat is active.",
   "taxonomy": [
