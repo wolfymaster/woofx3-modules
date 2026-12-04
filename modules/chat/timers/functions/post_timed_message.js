@@ -3,11 +3,14 @@
 // Fired once a minute by the background task. Posts the next message in the
 // rotation when all three gates pass: the stream is live (if the streamer
 // asked for that), a full interval has passed since the last post, and chat
-// has been active since then.
+// has been active since then. The message is announced as an event; the
+// module's workflow turns it into a chat line.
 var MESSAGE_SETTINGS = ["message1", "message2", "message3", "message4", "message5"];
 var DEFAULT_INTERVAL_MINUTES = 15;
 var DEFAULT_MIN_CHAT_LINES = 5;
 var MAX_ATTEMPTS = 5;
+// Must match the event of the message_due trigger in manifest.json.
+var EVENT_MESSAGE_DUE = "timers.message.due";
 
 /** @param {import("@woofx3/module-sdk/function-ctx").Ctx} ctx */
 function post_timed_message(ctx) {
@@ -54,14 +57,16 @@ function post_timed_message(ctx) {
     var index = ctx.storage.get("nextIndex");
     index = typeof index === "number" && index >= 0 ? index % messages.length : 0;
     var message = messages[index];
-    ctx.chat.sendMessage(message);
     ctx.storage.set("nextIndex", (index + 1) % messages.length);
 
     // Take off only the lines this post consumed, so messages counted while
     // it ran still count toward the next one.
     consumeChatLines(ctx, chatLines);
 
-    return { posted: true, message: message, index: index };
+    return ctx.result(
+        { posted: true, message: message, index: index },
+        [{ type: EVENT_MESSAGE_DUE, data: { message: message } }]
+    );
 }
 
 function consumeChatLines(ctx, seen) {

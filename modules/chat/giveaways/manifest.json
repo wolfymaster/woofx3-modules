@@ -2,7 +2,7 @@
   "id": "woofx3_giveaways",
   "name": "Giveaways",
   "author": "WolfyMaster LLC",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "eventNamespace": "giveaways",
   "category": "chat",
   "description": "Run giveaways in chat: viewers type a word to enter and you or your mods draw a winner.",
@@ -277,6 +277,34 @@
           "id": "giveaway",
           "type": "action",
           "action": "handle_chat_message"
+        },
+        {
+          "id": "has-reply",
+          "type": "condition",
+          "dependsOn": [
+            "giveaway"
+          ],
+          "conditions": [
+            {
+              "field": "${giveaway.message}",
+              "operator": "ne",
+              "value": ""
+            }
+          ],
+          "onTrue": [
+            "reply"
+          ]
+        },
+        {
+          "id": "reply",
+          "type": "action",
+          "dependsOn": [
+            "has-reply"
+          ],
+          "action": "woofx3:action:chat.reply",
+          "parameters": {
+            "message": "${giveaway.message}"
+          }
         }
       ]
     }

@@ -2,12 +2,13 @@
   "id": "woofx3_timed_messages",
   "name": "Timed Messages",
   "author": "WolfyMaster LLC",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "category": "chat",
   "description": "Posts your reminders in chat on a timer while you're live, but only when chat is active.",
   "taxonomy": [
     "chat.timers"
   ],
+  "eventNamespace": "timers",
   "settings": [
     {
       "id": "message1",
@@ -137,6 +138,28 @@
       ]
     }
   ],
+  "triggers": [
+    {
+      "id": "message_due",
+      "name": "Timed message due",
+      "description": "A timed message is due to be posted.",
+      "type": "eventbus",
+      "event": "timers.message.due",
+      "sentence": "A timed message is due",
+      "taxonomy": [
+        "chat.timers"
+      ],
+      "emits": {
+        "fields": [
+          {
+            "path": "message",
+            "type": "string",
+            "description": "The message to post."
+          }
+        ]
+      }
+    }
+  ],
   "workflows": [
     {
       "id": "count-chat-lines",
@@ -176,6 +199,21 @@
           "action": "set_live",
           "parameters": {
             "live": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "post-timed-message",
+      "name": "Timed messages: post the message",
+      "trigger": "timers.message.due",
+      "steps": [
+        {
+          "id": "due",
+          "type": "action",
+          "action": "woofx3:action:chat.reply",
+          "parameters": {
+            "message": "${trigger.data.message}"
           }
         }
       ]

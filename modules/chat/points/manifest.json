@@ -2,7 +2,7 @@
   "id": "woofx3_points",
   "name": "Loyalty Points",
   "author": "WolfyMaster LLC",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "eventNamespace": "points",
   "category": "chat",
   "taxonomy": [
@@ -192,6 +192,34 @@
         {
           "id": "points",
           "action": "points.handle_chat"
+        },
+        {
+          "id": "has-reply",
+          "type": "condition",
+          "dependsOn": [
+            "points"
+          ],
+          "conditions": [
+            {
+              "field": "${points.message}",
+              "operator": "ne",
+              "value": ""
+            }
+          ],
+          "onTrue": [
+            "reply"
+          ]
+        },
+        {
+          "id": "reply",
+          "type": "action",
+          "dependsOn": [
+            "has-reply"
+          ],
+          "action": "woofx3:action:chat.reply",
+          "parameters": {
+            "message": "${points.message}"
+          }
         }
       ],
       "taxonomy": [
