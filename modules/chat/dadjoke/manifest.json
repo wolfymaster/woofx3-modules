@@ -2,7 +2,7 @@
   "id": "woofx3_dadjoke",
   "name": "Dad Jokes",
   "author": "WolfyMaster LLC",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "category": "chat",
   "description": "Chat can type !dadjoke to hear a random dad joke, without hearing the same one twice in a row.",
   "taxonomy": [
@@ -56,6 +56,12 @@
         {
           "id": "run",
           "action": "dadjoke"
+        },
+        {
+          "action": "woofx3:action:chat.reply",
+          "parameters": {
+            "message": "${run.message}"
+          }
         }
       ]
     }

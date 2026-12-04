@@ -2,7 +2,7 @@
   "id": "woofx3_chat_essentials",
   "name": "Chat Essentials",
   "author": "WolfyMaster LLC",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "category": "chat",
   "description": "Everyday chat commands: uptime, lurk, 8-ball, dice, coin flip and saved quotes.",
   "taxonomy": [
@@ -437,6 +437,12 @@
         {
           "id": "run",
           "action": "uptime"
+        },
+        {
+          "action": "woofx3:action:chat.reply",
+          "parameters": {
+            "message": "${run.message}"
+          }
         }
       ]
     },
@@ -449,6 +455,12 @@
         {
           "id": "run",
           "action": "lurk"
+        },
+        {
+          "action": "woofx3:action:chat.reply",
+          "parameters": {
+            "message": "${run.message}"
+          }
         }
       ]
     },
@@ -461,6 +473,12 @@
         {
           "id": "run",
           "action": "unlurk"
+        },
+        {
+          "action": "woofx3:action:chat.reply",
+          "parameters": {
+            "message": "${run.message}"
+          }
         }
       ]
     },
@@ -473,6 +491,12 @@
         {
           "id": "run",
           "action": "eight_ball"
+        },
+        {
+          "action": "woofx3:action:chat.reply",
+          "parameters": {
+            "message": "${run.message}"
+          }
         }
       ]
     },
@@ -485,6 +509,12 @@
         {
           "id": "run",
           "action": "roll"
+        },
+        {
+          "action": "woofx3:action:chat.reply",
+          "parameters": {
+            "message": "${run.message}"
+          }
         }
       ]
     },
@@ -497,6 +527,12 @@
         {
           "id": "run",
           "action": "coinflip"
+        },
+        {
+          "action": "woofx3:action:chat.reply",
+          "parameters": {
+            "message": "${run.message}"
+          }
         }
       ]
     },
@@ -509,6 +545,12 @@
         {
           "id": "run",
           "action": "quote"
+        },
+        {
+          "action": "woofx3:action:chat.reply",
+          "parameters": {
+            "message": "${run.message}"
+          }
         }
       ]
     },
@@ -522,6 +564,12 @@
         {
           "id": "run",
           "action": "add_quote"
+        },
+        {
+          "action": "woofx3:action:chat.reply",
+          "parameters": {
+            "message": "${run.message}"
+          }
         }
       ]
     },
@@ -535,6 +583,12 @@
         {
           "id": "run",
           "action": "delete_quote"
+        },
+        {
+          "action": "woofx3:action:chat.reply",
+          "parameters": {
+            "message": "${run.message}"
+          }
         }
       ]
     }
