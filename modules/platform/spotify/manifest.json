@@ -5,8 +5,8 @@
   "version": "0.4.6",
   "category": "platform",
   "description": "Let viewers add songs to your Spotify queue with !sr, and show what's playing.",
-  "permissions": [
-    "net:i.scdn.co"
+  "hosts": [
+    "i.scdn.co"
   ],
   "functions": [
     {
