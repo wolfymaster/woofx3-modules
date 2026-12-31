@@ -7,11 +7,15 @@ when everyone gets a say in the soundtrack.
 ## What you can do
 
 - **Song requests from chat.** A viewer types `!sr` and a song name, like
-  `!sr Mr. Brightside`. You get the best match on Spotify. Viewers can also
-  paste a Spotify song link to get exactly the song they want.
+  `!sr Mr. Brightside`. Adding the artist helps too, like
+  `!sr Hello Adele`. You get the best match on Spotify. Viewers can also paste
+  a Spotify song link to get exactly the song they want.
 - **Instant replies in chat.** Chat tells the viewer which song and
   artist were added, so they know their request made it. If a song can't be
   found, they'll know that too.
+- **Take a song back.** You and your mods can type `!removesong` and the song
+  name to remove a request. The song still shows in Spotify's queue, but it gets
+  skipped as soon as it starts.
 - **Now Playing overlay.** Show the song that's playing right now on your
   stream, with its album art, title, artist and a progress bar. It updates on
   its own when the song changes.

@@ -2,7 +2,7 @@
   "id": "woofx3_spotify",
   "name": "Spotify Song Request",
   "author": "WolfyMaster LLC",
-  "version": "0.4.7",
+  "version": "0.5.0",
   "category": "platform",
   "description": "Let viewers add songs to your Spotify queue with !sr, and show what's playing.",
   "hosts": [
@@ -15,6 +15,13 @@
       "runtime": "js",
       "path": "functions/song_request.js",
       "entryPoint": "song_request"
+    },
+    {
+      "id": "remove_song",
+      "name": "Remove song request",
+      "runtime": "js",
+      "path": "functions/song_request.js",
+      "entryPoint": "remove_song"
     },
     {
       "id": "poll_current_track",
@@ -73,6 +80,37 @@
           }
         ]
       }
+    },
+    {
+      "id": "remove_song",
+      "name": "Remove song request",
+      "description": "Take back a song a viewer asked for. It is skipped as soon as it starts.",
+      "type": "function",
+      "function": "remove_song",
+      "schema": [
+        {
+          "id": "song",
+          "label": "Song",
+          "type": "text",
+          "required": false,
+          "defaultValue": "",
+          "description": "The song to remove. Leave blank to use what was typed after the command."
+        }
+      ],
+      "returns": {
+        "fields": [
+          {
+            "path": "song",
+            "type": "string",
+            "description": "The song that was removed."
+          },
+          {
+            "path": "artist",
+            "type": "string",
+            "description": "The song's artist."
+          }
+        ]
+      }
     }
   ],
   "commands": [
@@ -93,6 +131,33 @@
           }
         }
       ]
+    },
+    {
+      "id": "removesong",
+      "name": "Remove song request",
+      "pattern": "!removesong",
+      "type": "prefix",
+      "requiredRole": "moderator",
+      "actions": [
+        {
+          "id": "remove_song",
+          "action": "remove_song"
+        },
+        {
+          "action": "woofx3:action:chat.reply",
+          "parameters": {
+            "message": "${remove_song.message}"
+          }
+        }
+      ]
+    }
+  ],
+  "deadlines": [
+    {
+      "id": "check_track",
+      "function": "poll_current_track",
+      "maxPending": 1,
+      "description": "Checks the song as soon as the next one starts, to skip a removed request."
     }
   ],
   "background_tasks": [

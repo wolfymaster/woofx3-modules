@@ -22,6 +22,10 @@ function get_devices(ctx) {
     }
 
     if (!devicesResp || devicesResp.status !== 200 || !devicesResp.body) {
+        ctx.log.warn({
+            label: "spotify refused the device list",
+            value: "HTTP " + (devicesResp && devicesResp.status) + " " + JSON.stringify(devicesResp && devicesResp.body)
+        });
         return fallback;
     }
 
